@@ -11,9 +11,20 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 - Sign up and log in. Passwords are hashed with bcrypt, and each user sees only their own readings.
 - Add, view, edit and delete readings, with a clear message when a rule is broken.
 - Daily, month-to-date and previous-month reports: highest, lowest, average and number of readings.
-- Bonus: pagination on `GET /api/readings`, and a Docker Compose file for PostgreSQL.
+- Bonus: pagination on `GET /api/readings`, and a Docker Compose file for the app and PostgreSQL.
 
-## Setup
+## Quick start with Docker
+
+Copy `server/.env.example` to `server/.env` and set `JWT_SECRET`. Then, from the project root:
+
+```bash
+docker compose up -d --build --wait
+docker compose exec app node scripts/seed.js
+```
+
+Open http://localhost:4000 and log in with `demo@sweety.test` / `demo1234`. Stop it with `docker compose down`; your data is kept.
+
+## Setup for development
 
 You need Node.js 22 or newer, and either Docker or your own PostgreSQL.
 
@@ -33,7 +44,7 @@ In `server/`, copy `.env.example` to `.env` and set `JWT_SECRET`. The file expla
 **With Docker**, from the project root:
 
 ```bash
-docker compose up -d --wait
+docker compose up -d --wait db
 docker compose exec db createdb -U postgres sweety_test
 ```
 
@@ -55,7 +66,7 @@ Demo login: `demo@sweety.test` / `demo1234`
 
 ### 4. Run
 
-Use two terminals:
+Use two terminals. If the Docker app is running, stop it first with `docker compose stop app`, because both use port 4000.
 
 ```bash
 cd server && npm run dev    # API on http://localhost:4000

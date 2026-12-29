@@ -9,6 +9,8 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/readings', requireLogin, readingRoutes);
 app.use('/api/reports', requireLogin, reportRoutes);
+// Serves the built React app. In development, Vite serves it instead.
+app.use(express.static(`${import.meta.dirname}/../../client/dist`));
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found.' });
